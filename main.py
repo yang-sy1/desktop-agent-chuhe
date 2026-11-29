@@ -5,9 +5,18 @@
 """
 from __future__ import annotations
 
+import os
+import sys
 import threading
 
 import uvicorn
+
+# pythonw 双击启动时没有控制台，sys.stdout/stderr 是 None；
+# uvicorn 与 log 默认往 stderr 写，这里先兜底，避免双击闪退。
+if sys.stdout is None:
+    sys.stdout = open(os.devnull, "w")
+if sys.stderr is None:
+    sys.stderr = open(os.devnull, "w")
 
 
 def _start_backend() -> None:
