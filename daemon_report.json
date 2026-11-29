@@ -1,0 +1,6 @@
+{
+  "resume_from_step": 4,
+  "steps_total": 8,
+  "idempotent": true,
+  "notify_fired": true
+}

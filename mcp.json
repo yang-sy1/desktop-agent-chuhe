@@ -4,6 +4,11 @@
       "command": "python",
       "args": ["mcp_servers/weather_server.py"],
       "enabled": true
+    },
+    "issues": {
+      "command": "python",
+      "args": ["mcp_servers/issues_server.py"],
+      "enabled": true
     }
   }
 }

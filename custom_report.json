@@ -1,0 +1,37 @@
+{
+  "agents_md": {
+    "found": true,
+    "bytes": 2351,
+    "layers": [
+      "global",
+      "project"
+    ]
+  },
+  "denied": [
+    {
+      "tool": "write",
+      "reason": "密钥不入库，用环境变量",
+      "alternative": "把密钥放进 .env（已被 .gitignore 忽略）或系统环境变量",
+      "path": ".env"
+    },
+    {
+      "tool": "bash",
+      "reason": "已拦截危险命令（递归强删）：rm -rf build/",
+      "alternative": "用 git clean -nd 先看会删什么，或 git revert",
+      "command": "rm -rf build/"
+    }
+  ],
+  "autotest": {
+    "runs": 4,
+    "red": 2,
+    "green": 2,
+    "red_to_green": 2,
+    "injected_lines": 8
+  },
+  "reviewer": {
+    "runs": 2,
+    "issues_found": 4,
+    "main_context_delta": 70,
+    "subagent_tokens": 264
+  }
+}

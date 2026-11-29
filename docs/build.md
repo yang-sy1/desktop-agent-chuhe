@@ -15,6 +15,8 @@ pyinstaller --noconfirm --clean --windowed \
   --add-data "ui;ui" \
   --add-data "mcp.json;." \
   --add-data "mcp_servers;mcp_servers" \
+  --add-data "skills;skills" \
+  --add-data "AGENTS.md;." \
   --name DesktopAgent \
   main.py
 ```
@@ -22,7 +24,7 @@ pyinstaller --noconfirm --clean --windowed \
 产物在 `dist/DesktopAgent/DesktopAgent.exe`。
 
 - `--windowed`：没有黑框控制台，双击直接出窗口。
-- `--add-data`：把 `ui/`、`mcp.json`、`mcp_servers/` 一起塞进包。
+- `--add-data`：把 `ui/`、`mcp.json`、`mcp_servers/`、`skills/`、`AGENTS.md` 一起塞进包。
 
 ## 3. 打包后的路径处理（代码里已经做好）
 

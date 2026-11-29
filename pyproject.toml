@@ -1,7 +1,7 @@
 [project]
 name = "desktop-agent"
-version = "1.0.0"
-description = "一个能双击打开的桌面智能体（你自己的 Cursor）"
+version = "1.2.0"
+description = "一个能双击打开的桌面智能体（你自己的 Cursor）+ 技能/定制/常驻三个增量"
 requires-python = ">=3.10"
 dependencies = [
     "fastapi>=0.110.0,<1.0",
@@ -20,4 +20,4 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["agent", "server"]
+packages = ["agent", "server", "app"]

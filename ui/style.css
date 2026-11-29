@@ -122,6 +122,7 @@ body { display: flex; flex-direction: column; }
 .call-head .tag { font-size: 10px; padding: 1px 6px; border-radius: 4px; color: #fff; background: #555; }
 .call-head .tag.mcp { background: #8a5cf6; }
 .call-head .tag.builtin { background: #3d7a5a; }
+.call-head .tag.skill { background: #d98a3d; }
 .call-args { padding: 6px 10px; color: var(--muted); font-family: monospace; font-size: 12px; word-break: break-all; }
 .call-result { padding: 8px 10px; font-family: monospace; font-size: 12px; white-space: pre-wrap; word-break: break-word; }
 .call-result.error { color: var(--red); background: #2a1518; }

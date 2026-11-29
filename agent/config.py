@@ -50,6 +50,14 @@ class Settings:
         self.bash_timeout: int = int(os.getenv("BASH_TIMEOUT", "60"))
         self.read_limit: int = int(os.getenv("READ_LIMIT", "2000"))
         self.mcp_config: Path = Path(os.getenv("MCP_CONFIG", str(project_root() / "mcp.json")))
+        # ---- 增量作业：三个能力开关（硬约束 ①：每个能力都能关） ----
+        self.enable_skills: bool = os.getenv("ENABLE_SKILLS", "1") != "0"
+        self.enable_hooks: bool = os.getenv("ENABLE_HOOKS", "1") != "0"
+        self.enable_agents_md: bool = os.getenv("ENABLE_AGENTS_MD", "1") != "0"
+        self.skills_dir: Path = Path(os.getenv("SKILLS_DIR", str(project_root() / "skills")))
+        self.checkpoint_path: Path = Path(
+            os.getenv("CHECKPOINT_PATH", str(Path.home() / ".desktop-agent" / "checkpoint.json"))
+        )
 
     @property
     def has_key(self) -> bool:

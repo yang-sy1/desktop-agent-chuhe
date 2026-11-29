@@ -16,10 +16,13 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
+from agent.agents_md import load_agents_md
 from agent.config import env_path, project_root, settings
+from agent.hooks import HookManager
 from agent.llm import OpenAIChat
 from agent.loop import ToolRegistry, run_agent
 from agent.mcp import MCPClient
+from agent.skills import SkillRegistry
 from agent.tools import Workspace, kill_active_processes
 
 HOST = "127.0.0.1"
@@ -163,7 +166,11 @@ def _spawn_agent(task: str, cancel: threading.Event, emit) -> threading.Thread:
         try:
             registry = build_registry()
             chat = build_chat()
-            run_agent(task, chat, registry, emit=emit, cancel=cancel)
+            skills = SkillRegistry(settings.skills_dir) if settings.enable_skills else None
+            hooks = HookManager(settings.enable_hooks)
+            agents_md = load_agents_md(project_root())["text"] if settings.enable_agents_md else None
+            run_agent(task, chat, registry, emit=emit, cancel=cancel,
+                      skills=skills, hooks=hooks, agents_md=agents_md)
         except Exception as e:
             emit({"type": "error", "message": f"{type(e).__name__}: {e}"})
 

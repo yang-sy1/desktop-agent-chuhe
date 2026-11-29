@@ -157,6 +157,12 @@ function handleEvent(ev) {
     case "tool_result":
       updateLastToolResult(ev);
       break;
+    case "hook":
+      addMsg("system", "🔌 " + ev.text);
+      break;
+    case "resume":
+      addMsg("system", `— 从第 ${ev.from_step} 步续跑 —`);
+      break;
     case "done":
       addMsg("assistant", ev.answer || "(无内容)");
       setRunning(false);
@@ -183,8 +189,8 @@ function addMsg(role, text) {
 function addToolCall(call) {
   const div = document.createElement("div");
   div.className = "call";
-  const tag = call.source === "mcp"
-    ? '<span class="tag mcp">MCP</span>'
+  const tag = call.source === "mcp" ? '<span class="tag mcp">MCP</span>'
+    : call.source === "skill" ? '<span class="tag skill">技能</span>'
     : '<span class="tag builtin">内置</span>';
   div.innerHTML = `
     <div class="call-head">${tag} ${esc(call.name)}</div>
